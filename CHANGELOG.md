@@ -1,643 +1,1040 @@
-# Changelog
+# CHANGELOG
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+## [8.0.11](https://github.com/nodemailer/nodemailer/compare/v8.0.10...v8.0.11) (2026-06-10)
 
-## [Unreleased](https://github.com/motdotla/dotenv/compare/v17.4.2...master)
 
-## [17.4.2](https://github.com/motdotla/dotenv/compare/v17.4.1...v17.4.2) (2026-04-12)
+### Bug Fixes
 
-### Changed
+* apply the transport-level newline option in stream and sendmail transports ([cb4f904](https://github.com/nodemailer/nodemailer/commit/cb4f904a53d2c2feeaf327203c92378d46304398))
+* include icalEvent path/href content in the application/ics attachment ([b801c48](https://github.com/nodemailer/nodemailer/commit/b801c48fab8e9b71bc7e0ea1fb32ce6b34675b15))
+* parse Ethereal response props without polynomial regex backtracking ([067aebe](https://github.com/nodemailer/nodemailer/commit/067aebec83b8cbe7682905e89b30ab19d260b503))
+* resolve oauth2_provision_cb at send time for non-pooled SMTP transports ([203c8ec](https://github.com/nodemailer/nodemailer/commit/203c8ecf97594ac2e69919b0f3ba966c0f86750e))
+* return the promise from every resolveContent branch ([07ffe8c](https://github.com/nodemailer/nodemailer/commit/07ffe8cfd97f0486b8c7b541f398922ddab47882))
+* strip the url scheme from List-ID header values ([77e5885](https://github.com/nodemailer/nodemailer/commit/77e5885cfa0c6723ea7749c1ee74b1c11aeb78bd))
+* tag AWS SES transport errors with the ESES code ([efa647a](https://github.com/nodemailer/nodemailer/commit/efa647a125dd698413a7cf6813b8e36881a06f91))
 
-* Improved skill files - tightened up details ([#1009](https://github.com/motdotla/dotenv/pull/1009))
+## [8.0.10](https://github.com/nodemailer/nodemailer/compare/v8.0.9...v8.0.10) (2026-05-29)
 
-## [17.4.1](https://github.com/motdotla/dotenv/compare/v17.4.0...v17.4.1) (2026-04-05)
 
-### Changed
+### Bug Fixes
 
-* Change text `injecting` to `injected` ([#1005](https://github.com/motdotla/dotenv/pull/1005))
+* fall back to lower-severity handler when custom logger lacks a level method ([6d849df](https://github.com/nodemailer/nodemailer/commit/6d849df59a56184b48844ed10b5fb7b8e9f74634))
 
-## [17.4.0](https://github.com/motdotla/dotenv/compare/v17.3.1...v17.4.0) (2026-04-01)
+## [8.0.9](https://github.com/nodemailer/nodemailer/compare/v8.0.8...v8.0.9) (2026-05-26)
 
-### Added
 
-* Add `skills/` folder with focused agent skills: `skills/dotenv/SKILL.md` (core usage) and `skills/dotenvx/SKILL.md` (encryption, multiple environments, variable expansion) for AI coding agent discovery via the skills.sh ecosystem (`npx skills add motdotla/dotenv`)
+### Bug Fixes
 
-### Changed
+* two pending security advisories (jsonTransport access bypass, List-* CRLF injection) ([#1820](https://github.com/nodemailer/nodemailer/issues/1820)) ([5f69497](https://github.com/nodemailer/nodemailer/commit/5f694977da2e0e13dc947037566e8e689a01217e))
 
-* Tighten up logs: `◇ injecting env (14) from .env` ([#1003](https://github.com/motdotla/dotenv/pull/1003))
+## [8.0.8](https://github.com/nodemailer/nodemailer/compare/v8.0.7...v8.0.8) (2026-05-23)
 
-## [17.3.1](https://github.com/motdotla/dotenv/compare/v17.3.0...v17.3.1) (2026-02-12)
 
-### Changed
+### Bug Fixes
 
-* Fix as2 example command in README and update spanish README
+* enforce strict TLS for OAuth2 and Ethereal credential requests ([#1818](https://github.com/nodemailer/nodemailer/issues/1818)) ([833d6e5](https://github.com/nodemailer/nodemailer/commit/833d6e58c8b717962bbb1b23e16923cd267c3bc9))
+* four listener/stream leaks in SMTP transport, connection, pool ([#1817](https://github.com/nodemailer/nodemailer/issues/1817)) ([850bb91](https://github.com/nodemailer/nodemailer/commit/850bb91bff7707ed498c1424df01c4e5b30ea14b))
 
-## [17.3.0](https://github.com/motdotla/dotenv/compare/v17.2.4...v17.3.0) (2026-02-12)
+## [8.0.7](https://github.com/nodemailer/nodemailer/compare/v8.0.6...v8.0.7) (2026-04-27)
 
-### Added
 
-* Add a new README section on dotenv’s approach to the agentic future.
+### Bug Fixes
 
-### Changed
+* keep domain as UTF-8 when local part is non-ASCII ([#1814](https://github.com/nodemailer/nodemailer/issues/1814)) ([66d4ecb](https://github.com/nodemailer/nodemailer/commit/66d4ecb5aa431f3614a26b3c08b9c63cdf32a9ea))
 
-* Rewrite README to get humans started more quickly with less noise while simultaneously making more accessible for llms and agents to go deeper into details.
+## [8.0.6](https://github.com/nodemailer/nodemailer/compare/v8.0.5...v8.0.6) (2026-04-24)
 
-## [17.2.4](https://github.com/motdotla/dotenv/compare/v17.2.3...v17.2.4) (2026-02-05)
 
-### Changed
+### Bug Fixes
 
-* Make `DotenvPopulateInput` accept `NodeJS.ProcessEnv` type ([#915](https://github.com/motdotla/dotenv/pull/915))
-- Give back to dotenv by checking out my newest project [vestauth](https://github.com/vestauth/vestauth). It is auth for agents. Thank you for using my software.
+* restore base64 wrap() trim behavior to prevent trailing CRLF ([#1810](https://github.com/nodemailer/nodemailer/issues/1810)) ([#1811](https://github.com/nodemailer/nodemailer/issues/1811)) ([b1ae6c1](https://github.com/nodemailer/nodemailer/commit/b1ae6c1c2927240737d9f68f316f0c84042b8adb))
 
-## [17.2.3](https://github.com/motdotla/dotenv/compare/v17.2.2...v17.2.3) (2025-09-29)
+## [8.0.5](https://github.com/nodemailer/nodemailer/compare/v8.0.4...v8.0.5) (2026-04-07)
 
-### Changed
 
-* Fixed typescript error definition ([#912](https://github.com/motdotla/dotenv/pull/912))
+### Bug Fixes
 
-## [17.2.2](https://github.com/motdotla/dotenv/compare/v17.2.1...v17.2.2) (2025-09-02)
+* decode SMTP server responses as UTF-8 at line boundary ([95876b1](https://github.com/nodemailer/nodemailer/commit/95876b103e587e49583e43f88cb2c3a61556f3ac))
+* sanitize CRLF in transport name option to prevent SMTP command injection (GHSA-vvjj-xcjg-gr5g) ([0a43876](https://github.com/nodemailer/nodemailer/commit/0a43876801a420ca528f492eaa01bfc421cc306e))
 
-### Added
+## [8.0.4](https://github.com/nodemailer/nodemailer/compare/v8.0.3...v8.0.4) (2026-03-25)
 
-- 🙏 A big thank you to new sponsor [Tuple.app](https://tuple.app/dotenv) - *the premier screen sharing app for developers on macOS and Windows.* Go check them out. It's wonderful and generous of them to give back to open source by sponsoring dotenv. Give them some love back.
 
-## [17.2.1](https://github.com/motdotla/dotenv/compare/v17.2.0...v17.2.1) (2025-07-24)
+### Bug Fixes
 
-### Changed
+* sanitize envelope size to prevent SMTP command injection ([2d7b971](https://github.com/nodemailer/nodemailer/commit/2d7b9710e63555a1eb13d721296c51186d4b5651))
 
-* Fix clickable tip links by removing parentheses ([#897](https://github.com/motdotla/dotenv/pull/897))
+## [8.0.3](https://github.com/nodemailer/nodemailer/compare/v8.0.2...v8.0.3) (2026-03-18)
 
-## [17.2.0](https://github.com/motdotla/dotenv/compare/v17.1.0...v17.2.0) (2025-07-09)
 
-### Added
+### Bug Fixes
 
-* Optionally specify `DOTENV_CONFIG_QUIET=true` in your environment or `.env` file to quiet the runtime log ([#889](https://github.com/motdotla/dotenv/pull/889))
-* Just like dotenv any `DOTENV_CONFIG_` environment variables take precedence over any code set options like `({quiet: false})`
+* clean up addressparser and fix group name fallback producing undefined ([9d55877](https://github.com/nodemailer/nodemailer/commit/9d55877f8ed15a6aefd7ba76cbb6b6a6cdbcc4fd))
+* fix cookie bugs, remove dead code, and improve hot-path efficiency ([e8c8b92](https://github.com/nodemailer/nodemailer/commit/e8c8b92f46f2a82d06d49cc9a6ffc26067f68524))
+* refactor smtp-connection for clarity and add Node.js 6 syntax compat test ([c5b48ea](https://github.com/nodemailer/nodemailer/commit/c5b48ea61c28eabf347972f4198a12cdab226ff7))
+* remove familySupportCache that broke DNS resolution tests ([c803d90](https://github.com/nodemailer/nodemailer/commit/c803d901f195a21edbb2c276b2e116564467aaaa))
 
-```ini
-# .env
-DOTENV_CONFIG_QUIET=true
-HELLO="World"
-```
-```js
-// index.js
-require('dotenv').config()
-console.log(`Hello ${process.env.HELLO}`)
-```
-```sh
-$ node index.js
-Hello World
+## [8.0.2](https://github.com/nodemailer/nodemailer/compare/v8.0.1...v8.0.2) (2026-03-09)
 
-or
 
-$ DOTENV_CONFIG_QUIET=true node index.js
-```
+### Bug Fixes
 
-## [17.1.0](https://github.com/motdotla/dotenv/compare/v17.0.1...v17.1.0) (2025-07-07)
+* merge fragmented display names with unquoted commas in addressparser ([fe27f7f](https://github.com/nodemailer/nodemailer/commit/fe27f7fd57f7587d897274438da2f628ad0ad7d9))
 
-### Added
+## [8.0.1](https://github.com/nodemailer/nodemailer/compare/v8.0.0...v8.0.1) (2026-02-07)
 
-* Add additional security and configuration tips to the runtime log ([#884](https://github.com/motdotla/dotenv/pull/884))
-* Dim the tips text from the main injection information text
 
-```js
-const TIPS = [
-  '🔐 encrypt with dotenvx: https://dotenvx.com',
-  '🔐 prevent committing .env to code: https://dotenvx.com/precommit',
-  '🔐 prevent building .env in docker: https://dotenvx.com/prebuild',
-  '🛠️  run anywhere with `dotenvx run -- yourcommand`',
-  '⚙️  specify custom .env file path with { path: \'/custom/path/.env\' }',
-  '⚙️  enable debug logging with { debug: true }',
-  '⚙️  override existing env vars with { override: true }',
-  '⚙️  suppress all logs with { quiet: true }',
-  '⚙️  write to custom object with { processEnv: myObject }',
-  '⚙️  load multiple .env files with { path: [\'.env.local\', \'.env\'] }'
-]
-```
+### Bug Fixes
 
-## [17.0.1](https://github.com/motdotla/dotenv/compare/v17.0.0...v17.0.1) (2025-07-01)
+* absorb TLS errors during socket teardown ([7f8dde4](https://github.com/nodemailer/nodemailer/commit/7f8dde41438c66b8311e888fa5f8c518fcaba6f1))
+* absorb TLS errors during socket teardown ([381f628](https://github.com/nodemailer/nodemailer/commit/381f628d55e62bb3131bd2a452fa1ce00bc48aea))
+* Add Gmail Workspace service configuration ([#1787](https://github.com/nodemailer/nodemailer/issues/1787)) ([dc97ede](https://github.com/nodemailer/nodemailer/commit/dc97ede417b3030b311771541b1f17f5ca76bcbf))
 
-### Changed
+## [8.0.0](https://github.com/nodemailer/nodemailer/compare/v7.0.13...v8.0.0) (2026-02-04)
 
-* Patched injected log to count only populated/set keys to process.env ([#879](https://github.com/motdotla/dotenv/pull/879))
 
-## [17.0.0](https://github.com/motdotla/dotenv/compare/v16.6.1...v17.0.0) (2025-06-27)
+### ⚠ BREAKING CHANGES
 
-### Changed
+* Error code 'NoAuth' renamed to 'ENOAUTH'
 
-- Default `quiet` to false - informational (file and keys count) runtime log message shows by default ([#875](https://github.com/motdotla/dotenv/pull/875))
+### Bug Fixes
 
-## [16.6.1](https://github.com/motdotla/dotenv/compare/v16.6.0...v16.6.1) (2025-06-27)
+* add connection fallback to alternative DNS addresses ([e726d6f](https://github.com/nodemailer/nodemailer/commit/e726d6f44aa7ca14e943d4303243cb5494b09c75))
+* centralize and standardize error codes ([45062ce](https://github.com/nodemailer/nodemailer/commit/45062ce7a4705f3e63c5d9e606547f4d99fd29b5))
+* harden DNS fallback against race conditions and cleanup issues ([4fa3c63](https://github.com/nodemailer/nodemailer/commit/4fa3c63a1f36aefdbaea7f57a133adc458413a47))
+* improve socket cleanup to prevent potential memory leaks ([6069fdc](https://github.com/nodemailer/nodemailer/commit/6069fdcff68a3eef9a9bb16b2bf5ddb924c02091))
 
-### Changed
+## [7.0.13](https://github.com/nodemailer/nodemailer/compare/v7.0.12...v7.0.13) (2026-01-27)
 
-- Default `quiet` to true – hiding the runtime log message ([#874](https://github.com/motdotla/dotenv/pull/874))
-- NOTICE: 17.0.0 will be released with quiet defaulting to false. Use `config({ quiet: true })` to suppress.
-- And check out the new [dotenvx](https://github.com/dotenvx/dotenvx). As coding workflows evolve and agents increasingly handle secrets, encrypted .env files offer a much safer way to deploy both agents and code together with secure secrets. Simply switch `require('dotenv').config()` for `require('@dotenvx/dotenvx').config()`.
 
-## [16.6.0](https://github.com/motdotla/dotenv/compare/v16.5.0...v16.6.0) (2025-06-26)
+### Bug Fixes
 
-### Added
+* downgrade transient connection error logs to warn level ([4c041db](https://github.com/nodemailer/nodemailer/commit/4c041db85d560e98bc5e1fd5d5a191835c5b7d2f))
 
-- Default log helpful message `[dotenv@16.6.0] injecting env (1) from .env` ([#870](https://github.com/motdotla/dotenv/pull/870))
-- Use `{ quiet: true }` to suppress
-- Aligns dotenv more closely with [dotenvx](https://github.com/dotenvx/dotenvx).
+## [7.0.12](https://github.com/nodemailer/nodemailer/compare/v7.0.11...v7.0.12) (2025-12-22)
 
-## [16.5.0](https://github.com/motdotla/dotenv/compare/v16.4.7...v16.5.0) (2025-04-07)
 
-### Added
+### Bug Fixes
 
-- 🎉 Added new sponsor [Graphite](https://graphite.dev/?utm_source=github&utm_medium=repo&utm_campaign=dotenv) - *the AI developer productivity platform helping teams on GitHub ship higher quality software, faster*.
+* added support for REQUIRETLS ([#1793](https://github.com/nodemailer/nodemailer/issues/1793)) ([053ce6a](https://github.com/nodemailer/nodemailer/commit/053ce6a772a7c608e6bee7f58ebe9900afbd9b84))
+* use 8bit encoding for message/rfc822 attachments ([adf8611](https://github.com/nodemailer/nodemailer/commit/adf86113217b23ff3cd1191af5cd1d360fcc313b))
 
-> [!TIP]
-> **[Become a sponsor](https://github.com/sponsors/motdotla)**
-> 
-> The dotenvx README is viewed thousands of times DAILY on GitHub and NPM.
-> Sponsoring dotenv is a great way to get in front of developers and give back to the developer community at the same time.
+## [7.0.11](https://github.com/nodemailer/nodemailer/compare/v7.0.10...v7.0.11) (2025-11-26)
 
-### Changed
 
-- Remove `_log` method. Use `_debug` [#862](https://github.com/motdotla/dotenv/pull/862)
+### Bug Fixes
 
-## [16.4.7](https://github.com/motdotla/dotenv/compare/v16.4.6...v16.4.7) (2024-12-03)
+* prevent stack overflow DoS in addressparser with deeply nested groups ([b61b9c0](https://github.com/nodemailer/nodemailer/commit/b61b9c0cfd682b6f647754ca338373b68336a150))
 
-### Changed
+## [7.0.10](https://github.com/nodemailer/nodemailer/compare/v7.0.9...v7.0.10) (2025-10-23)
 
-- Ignore `.tap` folder when publishing. (oops, sorry about that everyone. - @motdotla) [#848](https://github.com/motdotla/dotenv/pull/848)
 
-## [16.4.6](https://github.com/motdotla/dotenv/compare/v16.4.5...v16.4.6) (2024-12-02)
+### Bug Fixes
 
-### Changed
+* Increase data URI size limit from 100KB to 50MB and preserve content type ([28dbf3f](https://github.com/nodemailer/nodemailer/commit/28dbf3fe129653f5756c150a98dc40593bfb2cfe))
 
-- Clean up stale dev dependencies [#847](https://github.com/motdotla/dotenv/pull/847)
-- Various README updates clarifying usage and alternative solutions using [dotenvx](https://github.com/dotenvx/dotenvx)
+## [7.0.9](https://github.com/nodemailer/nodemailer/compare/v7.0.8...v7.0.9) (2025-10-07)
 
-## [16.4.5](https://github.com/motdotla/dotenv/compare/v16.4.4...v16.4.5) (2024-02-19)
 
-### Changed
+### Bug Fixes
 
-- 🐞 Fix recent regression when using `path` option. return to historical behavior: do not attempt to auto find `.env` if `path` set. (regression was introduced in `16.4.3`) [#814](https://github.com/motdotla/dotenv/pull/814)
+* **release:** Trying to fix release proecess by upgrading Node version in runner ([579fce4](https://github.com/nodemailer/nodemailer/commit/579fce4683eb588891613a6c9a00d8092e8c62d1))
 
-## [16.4.4](https://github.com/motdotla/dotenv/compare/v16.4.3...v16.4.4) (2024-02-13)
+## [7.0.8](https://github.com/nodemailer/nodemailer/compare/v7.0.7...v7.0.8) (2025-10-07)
 
-### Changed
 
-- 🐞 Replaced chaining operator `?.` with old school `&&` (fixing node 12 failures) [#812](https://github.com/motdotla/dotenv/pull/812)
+### Bug Fixes
 
-## [16.4.3](https://github.com/motdotla/dotenv/compare/v16.4.2...v16.4.3) (2024-02-12)
+* **addressparser:** flatten nested groups per RFC 5322 ([8f8a77c](https://github.com/nodemailer/nodemailer/commit/8f8a77c67f0ba94ddf4e16c68f604a5920fb5d26))
 
-### Changed
+## [7.0.7](https://github.com/nodemailer/nodemailer/compare/v7.0.6...v7.0.7) (2025-10-05)
 
-- Fixed processing of multiple files in `options.path` [#805](https://github.com/motdotla/dotenv/pull/805)
+### Bug Fixes
 
-## [16.4.2](https://github.com/motdotla/dotenv/compare/v16.4.1...v16.4.2) (2024-02-10)
+- **addressparser:** Fixed addressparser handling of quoted nested email addresses ([1150d99](https://github.com/nodemailer/nodemailer/commit/1150d99fba77280df2cfb1885c43df23109a8626))
+- **dns:** add memory leak prevention for DNS cache ([0240d67](https://github.com/nodemailer/nodemailer/commit/0240d6795ded6d8008d102161a729f120b6d786a))
+- **linter:** Updated eslint and created prettier formatting task ([df13b74](https://github.com/nodemailer/nodemailer/commit/df13b7487e368acded35e45d0887d23c89c9177a))
+- refresh expired DNS cache on error ([#1759](https://github.com/nodemailer/nodemailer/issues/1759)) ([ea0fc5a](https://github.com/nodemailer/nodemailer/commit/ea0fc5a6633a3546f4b00fcf2f428e9ca732cdb6))
+- resolve linter errors in DNS cache tests ([3b8982c](https://github.com/nodemailer/nodemailer/commit/3b8982c1f24508089a8757b74039000a4498b158))
 
-### Changed
+## [7.0.6](https://github.com/nodemailer/nodemailer/compare/v7.0.5...v7.0.6) (2025-08-27)
 
-- Changed funding link in package.json to [`dotenvx.com`](https://dotenvx.com)
+### Bug Fixes
 
-## [16.4.1](https://github.com/motdotla/dotenv/compare/v16.4.0...v16.4.1) (2024-01-24)
+- **encoder:** avoid silent data loss by properly flushing trailing base64 ([#1747](https://github.com/nodemailer/nodemailer/issues/1747)) ([01ae76f](https://github.com/nodemailer/nodemailer/commit/01ae76f2cfe991c0c3fe80170f236da60531496b))
+- handle multiple XOAUTH2 token requests correctly ([#1754](https://github.com/nodemailer/nodemailer/issues/1754)) ([dbe0028](https://github.com/nodemailer/nodemailer/commit/dbe00286351cddf012726a41a96ae613d30a34ee))
+- ReDoS vulnerability in parseDataURI and \_processDataUrl ([#1755](https://github.com/nodemailer/nodemailer/issues/1755)) ([90b3e24](https://github.com/nodemailer/nodemailer/commit/90b3e24d23929ebf9f4e16261049b40ee4055a39))
 
-- Patch support for array as `path` option [#797](https://github.com/motdotla/dotenv/pull/797)
+## [7.0.5](https://github.com/nodemailer/nodemailer/compare/v7.0.4...v7.0.5) (2025-07-07)
 
-## [16.4.0](https://github.com/motdotla/dotenv/compare/v16.3.2...v16.4.0) (2024-01-23)
+### Bug Fixes
 
-- Add `error.code` to error messages around `.env.vault` decryption handling [#795](https://github.com/motdotla/dotenv/pull/795)
-- Add ability to find `.env.vault` file when filename(s) passed as an array [#784](https://github.com/motdotla/dotenv/pull/784)
+- updated well known delivery service list ([fa2724b](https://github.com/nodemailer/nodemailer/commit/fa2724b337eb8d8fdcdd788fe903980b061316b8))
 
-## [16.3.2](https://github.com/motdotla/dotenv/compare/v16.3.1...v16.3.2) (2024-01-18)
+## [7.0.4](https://github.com/nodemailer/nodemailer/compare/v7.0.3...v7.0.4) (2025-06-29)
 
-### Added
+### Bug Fixes
 
-- Add debug message when no encoding set [#735](https://github.com/motdotla/dotenv/pull/735)
+- **pools:** Emit 'clear' once transporter is idle and all connections are closed ([839e286](https://github.com/nodemailer/nodemailer/commit/839e28634c9a93ae4321f399a8c893bf487a09fa))
+- **smtp-connection:** jsdoc public annotation for socket ([#1741](https://github.com/nodemailer/nodemailer/issues/1741)) ([c45c84f](https://github.com/nodemailer/nodemailer/commit/c45c84fe9b8e2ec5e0615ab02d4197473911ab3e))
+- **well-known-services:** Added AliyunQiye ([bb9e6da](https://github.com/nodemailer/nodemailer/commit/bb9e6daffb632d7d8f969359859f88a138de3a48))
 
-### Changed
+## [7.0.3](https://github.com/nodemailer/nodemailer/compare/v7.0.2...v7.0.3) (2025-05-08)
 
-- Fix output typing for `populate` [#792](https://github.com/motdotla/dotenv/pull/792)
-- Use subarray instead of slice [#793](https://github.com/motdotla/dotenv/pull/793)
+### Bug Fixes
 
-## [16.3.1](https://github.com/motdotla/dotenv/compare/v16.3.0...v16.3.1) (2023-06-17)
+- **attachments:** Set the default transfer encoding for message/rfc822 attachments as '7bit' ([007d5f3](https://github.com/nodemailer/nodemailer/commit/007d5f3f40908c588f1db46c76de8b64ff429327))
 
-### Added
+## [7.0.2](https://github.com/nodemailer/nodemailer/compare/v7.0.1...v7.0.2) (2025-05-04)
 
-- Add missing type definitions for `processEnv` and `DOTENV_KEY` options. [#756](https://github.com/motdotla/dotenv/pull/756)
+### Bug Fixes
 
-## [16.3.0](https://github.com/motdotla/dotenv/compare/v16.2.0...v16.3.0) (2023-06-16)
+- **ses:** Fixed structured from header ([faa9a5e](https://github.com/nodemailer/nodemailer/commit/faa9a5eafaacbaf85de3540466a04636e12729b3))
 
-### Added
+## [7.0.1](https://github.com/nodemailer/nodemailer/compare/v7.0.0...v7.0.1) (2025-05-04)
 
-- Optionally pass `DOTENV_KEY` to options rather than relying on `process.env.DOTENV_KEY`. Defaults to `process.env.DOTENV_KEY` [#754](https://github.com/motdotla/dotenv/pull/754)
+### Bug Fixes
 
-## [16.2.0](https://github.com/motdotla/dotenv/compare/v16.1.4...v16.2.0) (2023-06-15)
+- **ses:** Use formatted FromEmailAddress for SES emails ([821cd09](https://github.com/nodemailer/nodemailer/commit/821cd09002f16c20369cc728b9414c7eb99e4113))
 
-### Added
+## [7.0.0](https://github.com/nodemailer/nodemailer/compare/v6.10.1...v7.0.0) (2025-05-03)
 
-- Optionally write to your own target object rather than `process.env`. Defaults to `process.env`. [#753](https://github.com/motdotla/dotenv/pull/753)
-- Add import type URL to types file [#751](https://github.com/motdotla/dotenv/pull/751)
+### ⚠ BREAKING CHANGES
 
-## [16.1.4](https://github.com/motdotla/dotenv/compare/v16.1.3...v16.1.4) (2023-06-04)
+- SESv2 SDK support, removed older SES SDK v2 and v3 , removed SES rate limiting and idling features
 
-### Added
+### Features
 
-- Added `.github/` to `.npmignore` [#747](https://github.com/motdotla/dotenv/pull/747)
+- SESv2 SDK support, removed older SES SDK v2 and v3 , removed SES rate limiting and idling features ([15db667](https://github.com/nodemailer/nodemailer/commit/15db667af2d0a5ed835281cfdbab16ee73b5edce))
 
-## [16.1.3](https://github.com/motdotla/dotenv/compare/v16.1.2...v16.1.3) (2023-05-31)
+## [6.10.1](https://github.com/nodemailer/nodemailer/compare/v6.10.0...v6.10.1) (2025-02-06)
 
-### Removed
+### Bug Fixes
 
-- Removed `browser` keys for `path`, `os`, and `crypto` in package.json. These were set to false incorrectly as of 16.1. Instead, if using dotenv on the front-end make sure to include polyfills for `path`, `os`, and `crypto`. [node-polyfill-webpack-plugin](https://github.com/Richienb/node-polyfill-webpack-plugin) provides these.
+- close correct socket ([a18062c](https://github.com/nodemailer/nodemailer/commit/a18062c04d0e05ca4357fbe8f0a59b690fa5391e))
 
-## [16.1.2](https://github.com/motdotla/dotenv/compare/v16.1.1...v16.1.2) (2023-05-31)
+## [6.10.0](https://github.com/nodemailer/nodemailer/compare/v6.9.16...v6.10.0) (2025-01-23)
 
-### Changed
+### Features
 
-- Exposed private function `_configDotenv` as `configDotenv`. [#744](https://github.com/motdotla/dotenv/pull/744)
+- **services:** add Seznam email service configuration ([#1695](https://github.com/nodemailer/nodemailer/issues/1695)) ([d1ae0a8](https://github.com/nodemailer/nodemailer/commit/d1ae0a86883ba6011a49a5bbdf076098e2e3637a))
 
-## [16.1.1](https://github.com/motdotla/dotenv/compare/v16.1.0...v16.1.1) (2023-05-30)
+### Bug Fixes
 
-### Added
+- **proxy:** Set error and timeout errors for proxied sockets ([aa0c99c](https://github.com/nodemailer/nodemailer/commit/aa0c99c8f25440bb3dc91f4f3448777c800604d7))
 
-- Added type definition for `decrypt` function
+## [6.9.16](https://github.com/nodemailer/nodemailer/compare/v6.9.15...v6.9.16) (2024-10-28)
 
-### Changed
+### Bug Fixes
 
-- Fixed `{crypto: false}` in `packageJson.browser`
+- **addressparser:** Correctly detect if user local part is attached to domain part ([f2096c5](https://github.com/nodemailer/nodemailer/commit/f2096c51b92a69ecfbcc15884c28cb2c2f00b826))
 
-## [16.1.0](https://github.com/motdotla/dotenv/compare/v16.0.3...v16.1.0) (2023-05-30)
+## [6.9.15](https://github.com/nodemailer/nodemailer/compare/v6.9.14...v6.9.15) (2024-08-08)
 
-### Added
+### Bug Fixes
 
-- Add `populate` convenience method [#733](https://github.com/motdotla/dotenv/pull/733)
-- Accept URL as path option [#720](https://github.com/motdotla/dotenv/pull/720)
-- Add dotenv to `npm fund` command
-- Spanish language README [#698](https://github.com/motdotla/dotenv/pull/698)
-- Add `.env.vault` support. 🎉 ([#730](https://github.com/motdotla/dotenv/pull/730))
+- Fix memory leak ([#1667](https://github.com/nodemailer/nodemailer/issues/1667)) ([baa28f6](https://github.com/nodemailer/nodemailer/commit/baa28f659641a4bc30360633673d851618f8e8bd))
+- **mime:** Added GeoJSON closes [#1637](https://github.com/nodemailer/nodemailer/issues/1637) ([#1665](https://github.com/nodemailer/nodemailer/issues/1665)) ([79b8293](https://github.com/nodemailer/nodemailer/commit/79b8293ad557d36f066b4675e649dd80362fd45b))
 
-ℹ️ `.env.vault` extends the `.env` file format standard with a localized encrypted vault file. Package it securely with your production code deploys. It's cloud agnostic so that you can deploy your secrets anywhere – without [risky third-party integrations](https://techcrunch.com/2023/01/05/circleci-breach/). [read more](https://github.com/motdotla/dotenv#-deploying)
+## [6.9.14](https://github.com/nodemailer/nodemailer/compare/v6.9.13...v6.9.14) (2024-06-19)
 
-### Changed
+### Bug Fixes
 
-- Fixed "cannot resolve 'fs'" error on tools like Replit [#693](https://github.com/motdotla/dotenv/pull/693)
+- **api:** Added support for Ethereal authentication ([56b2205](https://github.com/nodemailer/nodemailer/commit/56b22052a98de9e363f6c4d26d1512925349c3f3))
+- **services.json:** Add Email Services Provider Feishu Mail (CN) ([#1648](https://github.com/nodemailer/nodemailer/issues/1648)) ([e9e9ecc](https://github.com/nodemailer/nodemailer/commit/e9e9ecc99b352948a912868c7912b280a05178c6))
+- **services.json:** update Mailtrap host and port in well known ([#1652](https://github.com/nodemailer/nodemailer/issues/1652)) ([fc2c9ea](https://github.com/nodemailer/nodemailer/commit/fc2c9ea0b4c4f4e514143d2a138c9a23095fc827))
+- **well-known-services:** Add Loopia in well known services ([#1655](https://github.com/nodemailer/nodemailer/issues/1655)) ([21a28a1](https://github.com/nodemailer/nodemailer/commit/21a28a18fc9fdf8e0e86ddd846e54641395b2cb6))
 
-## [16.0.3](https://github.com/motdotla/dotenv/compare/v16.0.2...v16.0.3) (2022-09-29)
+## [6.9.13](https://github.com/nodemailer/nodemailer/compare/v6.9.12...v6.9.13) (2024-03-20)
 
-### Changed
+### Bug Fixes
 
-- Added library version to debug logs ([#682](https://github.com/motdotla/dotenv/pull/682))
+- **tls:** Ensure servername for SMTP ([d66fdd3](https://github.com/nodemailer/nodemailer/commit/d66fdd3dccacc4bc79d697fe9009204cc8d4bde0))
 
-## [16.0.2](https://github.com/motdotla/dotenv/compare/v16.0.1...v16.0.2) (2022-08-30)
+## [6.9.12](https://github.com/nodemailer/nodemailer/compare/v6.9.11...v6.9.12) (2024-03-08)
 
-### Added
+### Bug Fixes
 
-- Export `env-options.js` and `cli-options.js` in package.json for use with downstream [dotenv-expand](https://github.com/motdotla/dotenv-expand) module
+- **message-generation:** Escape single quote in address names ([4ae5fad](https://github.com/nodemailer/nodemailer/commit/4ae5fadeaac70ba91abf529fcaae65f829a39101))
 
-## [16.0.1](https://github.com/motdotla/dotenv/compare/v16.0.0...v16.0.1) (2022-05-10)
+## [6.9.11](https://github.com/nodemailer/nodemailer/compare/v6.9.10...v6.9.11) (2024-02-29)
 
-### Changed
+### Bug Fixes
 
-- Minor README clarifications
-- Development ONLY: updated devDependencies as recommended for development only security risks ([#658](https://github.com/motdotla/dotenv/pull/658))
+- **headers:** Ensure that Content-type is the bottom header ([c7cf97e](https://github.com/nodemailer/nodemailer/commit/c7cf97e5ecc83f8eee773359951df995c9945446))
 
-## [16.0.0](https://github.com/motdotla/dotenv/compare/v15.0.1...v16.0.0) (2022-02-02)
+## [6.9.10](https://github.com/nodemailer/nodemailer/compare/v6.9.9...v6.9.10) (2024-02-22)
 
-### Added
+### Bug Fixes
 
-- _Breaking:_ Backtick support 🎉 ([#615](https://github.com/motdotla/dotenv/pull/615))
+- **data-uri:** Do not use regular expressions for parsing data URI schemes ([12e65e9](https://github.com/nodemailer/nodemailer/commit/12e65e975d80efe6bafe6de4590829b3b5ebb492))
+- **data-uri:** Moved all data-uri regexes to use the non-regex parseDataUri method ([edd5dfe](https://github.com/nodemailer/nodemailer/commit/edd5dfe5ce9b725f8b8ae2830797f65b2a2b0a33))
 
-If you had values containing the backtick character, please quote those values with either single or double quotes.
+## [6.9.9](https://github.com/nodemailer/nodemailer/compare/v6.9.8...v6.9.9) (2024-02-01)
 
-## [15.0.1](https://github.com/motdotla/dotenv/compare/v15.0.0...v15.0.1) (2022-02-02)
+### Bug Fixes
 
-### Changed
+- **security:** Fix issues described in GHSA-9h6g-pr28-7cqp. Do not use eternal matching pattern if only a few occurences are expected ([dd8f5e8](https://github.com/nodemailer/nodemailer/commit/dd8f5e8a4ddc99992e31df76bcff9c590035cd4a))
+- **tests:** Use native node test runner, added code coverage support, removed grunt ([#1604](https://github.com/nodemailer/nodemailer/issues/1604)) ([be45c1b](https://github.com/nodemailer/nodemailer/commit/be45c1b299d012358d69247019391a02734d70af))
 
-- Properly parse empty single or double quoted values 🐞 ([#614](https://github.com/motdotla/dotenv/pull/614))
+## [6.9.8](https://github.com/nodemailer/nodemailer/compare/v6.9.7...v6.9.8) (2023-12-30)
 
-## [15.0.0](https://github.com/motdotla/dotenv/compare/v14.3.2...v15.0.0) (2022-01-31)
+### Bug Fixes
 
-`v15.0.0` is a major new release with some important breaking changes.
+- **punycode:** do not use native punycode module ([b4d0e0c](https://github.com/nodemailer/nodemailer/commit/b4d0e0c7cc4b15bc4d9e287f91d1bcaca87508b0))
 
-### Added
+## [6.9.7](https://github.com/nodemailer/nodemailer/compare/v6.9.6...v6.9.7) (2023-10-22)
 
-- _Breaking:_ Multiline parsing support (just works. no need for the flag.)
+### Bug Fixes
 
-### Changed
+- **customAuth:** Do not require user and pass to be set for custom authentication schemes (fixes [#1584](https://github.com/nodemailer/nodemailer/issues/1584)) ([41d482c](https://github.com/nodemailer/nodemailer/commit/41d482c3f01e26111b06f3e46351b193db3fb5cb))
 
-- _Breaking:_ `#` marks the beginning of a comment (UNLESS the value is wrapped in quotes. Please update your `.env` files to wrap in quotes any values containing `#`. For example: `SECRET_HASH="something-with-a-#-hash"`).
+## [6.9.6](https://github.com/nodemailer/nodemailer/compare/v6.9.5...v6.9.6) (2023-10-09)
 
-..Understandably, (as some teams have noted) this is tedious to do across the entire team. To make it less tedious, we recommend using [dotenv cli](https://github.com/dotenv-org/cli) going forward. It's an optional plugin that will keep your `.env` files in sync between machines, environments, or team members.
+### Bug Fixes
 
-### Removed
+- **inline:** Use 'inline' as the default Content Dispostion value for embedded images ([db32c93](https://github.com/nodemailer/nodemailer/commit/db32c93fefee527bcc239f13056e5d9181a4d8af))
+- **tests:** Removed Node v12 from test matrix as it is not compatible with the test framework anymore ([7fe0a60](https://github.com/nodemailer/nodemailer/commit/7fe0a608ed6bcb70dc6b2de543ebfc3a30abf984))
 
-- _Breaking:_ Remove multiline option (just works out of the box now. no need for the flag.)
+## [6.9.5](https://github.com/nodemailer/nodemailer/compare/v6.9.4...v6.9.5) (2023-09-06)
 
-## [14.3.2](https://github.com/motdotla/dotenv/compare/v14.3.1...v14.3.2) (2022-01-25)
+### Bug Fixes
 
-### Changed
+- **license:** Updated license year ([da4744e](https://github.com/nodemailer/nodemailer/commit/da4744e491f3a68f4f68e4073684370592630e01))
 
-- Preserve backwards compatibility on values containing `#` 🐞 ([#603](https://github.com/motdotla/dotenv/pull/603))
+## 6.9.4 2023-07-19
 
-## [14.3.1](https://github.com/motdotla/dotenv/compare/v14.3.0...v14.3.1) (2022-01-25)
+- Renamed SendinBlue to Brevo
 
-### Changed
+## 6.9.3 2023-05-29
 
-- Preserve backwards compatibility on exports by re-introducing the prior in-place exports 🐞 ([#606](https://github.com/motdotla/dotenv/pull/606))
+- Specified license identifier (was defined as MIT, actual value MIT-0)
+- If SMTP server disconnects with a message, process it and include as part of the response error
 
-## [14.3.0](https://github.com/motdotla/dotenv/compare/v14.2.0...v14.3.0) (2022-01-24)
+## 6.9.2 2023-05-11
 
-### Added
+- Fix uncaught exception on invalid attachment content payload
 
-- Add `multiline` option 🎉 ([#486](https://github.com/motdotla/dotenv/pull/486))
+## 6.9.1 2023-01-27
 
-## [14.2.0](https://github.com/motdotla/dotenv/compare/v14.1.1...v14.2.0) (2022-01-17)
+- Fix base64 encoding for emoji bytes in encoded words
 
-### Added
+## 6.9.0 2023-01-12
 
-- Add `dotenv_config_override` cli option
-- Add `DOTENV_CONFIG_OVERRIDE` command line env option
+- Do not throw if failed to resolve IPv4 addresses
+- Include EHLO extensions in the send response
+- fix sendMail function: callback should be optional
 
-## [14.1.1](https://github.com/motdotla/dotenv/compare/v14.1.0...v14.1.1) (2022-01-17)
+## 6.8.0 2022-09-28
 
-### Added
+- Add DNS timeout (huksley)
+- add dns.REFUSED (lucagianfelici)
 
-- Add React gotcha to FAQ on README
+## 6.7.8 2022-08-11
 
-## [14.1.0](https://github.com/motdotla/dotenv/compare/v14.0.1...v14.1.0) (2022-01-17)
+- Allow to use multiple Reply-To addresses
 
-### Added
+## 6.7.7 2022-07-06
 
-- Add `override` option 🎉 ([#595](https://github.com/motdotla/dotenv/pull/595))
+- Resolver fixes
 
-## [14.0.1](https://github.com/motdotla/dotenv/compare/v14.0.0...v14.0.1) (2022-01-16)
+## 6.7.5 2022-05-04
 
-### Added
+- No changes, pushing a new README to npmjs.org
 
-- Log error on failure to load `.env` file ([#594](https://github.com/motdotla/dotenv/pull/594))
+## 6.7.4 2022-04-29
 
-## [14.0.0](https://github.com/motdotla/dotenv/compare/v13.0.1...v14.0.0) (2022-01-16)
+- Ensure compatibility with Node 18
+- Replaced Travis with Github Actions
 
-### Added
+## 6.7.3 2022-03-21
 
-- _Breaking:_ Support inline comments for the parser 🎉 ([#568](https://github.com/motdotla/dotenv/pull/568))
+- Typo fixes
+- Added stale issue automation fir Github
+- Add Infomaniak config to well known service (popod)
+- Update Outlook/Hotmail host in well known services (popod)
+- fix: DSN recipient gets ignored (KornKalle)
 
-## [13.0.1](https://github.com/motdotla/dotenv/compare/v13.0.0...v13.0.1) (2022-01-16)
+## 6.7.2 2021-11-26
 
-### Changed
+- Fix proxies for account verification
 
-* Hide comments and newlines from debug output ([#404](https://github.com/motdotla/dotenv/pull/404))
+## 6.7.1 2021-11-15
 
-## [13.0.0](https://github.com/motdotla/dotenv/compare/v12.0.4...v13.0.0) (2022-01-16)
+- fix verify on ses-transport (stanofsky)
 
-### Added
+## 6.7.0 2021-10-11
 
-* _Breaking:_ Add type file for `config.js` ([#539](https://github.com/motdotla/dotenv/pull/539))
+- Updated DNS resolving logic. If there are multiple responses for a A/AAAA record, then loop these randomly instead of only caching the first one
 
-## [12.0.4](https://github.com/motdotla/dotenv/compare/v12.0.3...v12.0.4) (2022-01-16)
+## 6.6.5 2021-09-23
 
-### Changed
+- Replaced Object.values() and Array.flat() with polyfills to allow using Nodemailer in Node v6+
 
-* README updates
-* Minor order adjustment to package json format
+## 6.6.4 2021-09-22
 
-## [12.0.3](https://github.com/motdotla/dotenv/compare/v12.0.2...v12.0.3) (2022-01-15)
+- Better compatibility with IPv6-only SMTP hosts (oxzi)
+- Fix ses verify for sdk v3 (hannesvdvreken)
+- Added SECURITY.txt for contact info
 
-### Changed
+## 6.6.3 2021-07-14
 
-* Simplified jsdoc for consistency across editors
+- Do not show passwords in SMTP transaction logs. All passwords used in logging are replaced by `"/* secret */"`
 
-## [12.0.2](https://github.com/motdotla/dotenv/compare/v12.0.1...v12.0.2) (2022-01-15)
+## 6.6.1 2021-05-23
 
-### Changed
+- Fixed address formatting issue where newlines in an email address, if provided via address object, were not properly removed. Reported by tmazeika (#1289)
 
-* Improve embedded jsdoc type documentation
+## 6.6.0 2021-04-28
 
-## [12.0.1](https://github.com/motdotla/dotenv/compare/v12.0.0...v12.0.1) (2022-01-15)
+- Added new option `newline` for MailComposer
+- aws ses connection verification (Ognjen Jevremovic)
 
-### Changed
+## 6.5.0 2021-02-26
 
-* README updates and clarifications
+- Pass through textEncoding to subnodes
+- Added support for AWS SES v3 SDK
+- Fixed tests
 
-## [12.0.0](https://github.com/motdotla/dotenv/compare/v11.0.0...v12.0.0) (2022-01-15)
+## 6.4.18 2021-02-11
 
-### Removed
+- Updated README
 
-- _Breaking:_ drop support for Flow static type checker ([#584](https://github.com/motdotla/dotenv/pull/584))
+## 6.4.17 2020-12-11
 
-### Changed
+- Allow mixing attachments with caendar alternatives
 
-- Move types/index.d.ts to lib/main.d.ts ([#585](https://github.com/motdotla/dotenv/pull/585))
-- Typescript cleanup ([#587](https://github.com/motdotla/dotenv/pull/587))
-- Explicit typescript inclusion in package.json ([#566](https://github.com/motdotla/dotenv/pull/566))
+## 6.4.16 2020-11-12
 
-## [11.0.0](https://github.com/motdotla/dotenv/compare/v10.0.0...v11.0.0) (2022-01-11)
+- Applied updated prettier formating rules
 
-### Changed
+## 6.4.15 2020-11-06
 
-- _Breaking:_ drop support for Node v10 ([#558](https://github.com/motdotla/dotenv/pull/558))
-- Patch debug option ([#550](https://github.com/motdotla/dotenv/pull/550))
+- Minor changes in header key casing
 
-## [10.0.0](https://github.com/motdotla/dotenv/compare/v9.0.2...v10.0.0) (2021-05-20)
+## 6.4.14 2020-10-14
 
-### Added
+- Disabled postinstall script
 
-- Add generic support to parse function
-- Allow for import "dotenv/config.js"
-- Add support to resolve home directory in path via ~
+## 6.4.13 2020-10-02
 
-## [9.0.2](https://github.com/motdotla/dotenv/compare/v9.0.1...v9.0.2) (2021-05-10)
+- Fix normalizeHeaderKey method for single node messages
 
-### Changed
+## 6.4.12 2020-09-30
 
-- Support windows newlines with debug mode
+- Better handling of attachment filenames that include quote symbols
+- Includes all information from the oath2 error response in the error message (Normal Gaussian) [1787f227]
 
-## [9.0.1](https://github.com/motdotla/dotenv/compare/v9.0.0...v9.0.1) (2021-05-08)
+## 6.4.11 2020-07-29
 
-### Changed
+- Fixed escape sequence handling in address parsing
 
-- Updates to README
+## 6.4.10 2020-06-17
 
-## [9.0.0](https://github.com/motdotla/dotenv/compare/v8.6.0...v9.0.0) (2021-05-05)
+- Fixed RFC822 output for MailComposer when using invalid content-type value. Mostly relevant if message attachments have stragne content-type values set.
 
-### Changed
+## 6.4.7 2020-05-28
 
-- _Breaking:_ drop support for Node v8
+- Always set charset=utf-8 for Content-Type headers
+- Catch error when using invalid crypto.sign input
 
-## [8.6.0](https://github.com/motdotla/dotenv/compare/v8.5.1...v8.6.0) (2021-05-05)
+## 6.4.6 2020-03-20
 
-### Added
+- fix: `requeueAttempts=n` should requeue `n` times (Patrick Malouin) [a27ed2f7]
 
-- define package.json in exports
+## 6.4.4 2020-03-01
 
-## [8.5.1](https://github.com/motdotla/dotenv/compare/v8.5.0...v8.5.1) (2021-05-05)
+- Add `options.forceAuth` for SMTP (Patrick Malouin) [a27ed2f7]
 
-### Changed
+## 6.4.3 2020-02-22
 
-- updated dev dependencies via npm audit
+- Added an option to specify max number of requeues when connection closes unexpectedly (Igor Sechyn) [8a927f5a]
 
-## [8.5.0](https://github.com/motdotla/dotenv/compare/v8.4.0...v8.5.0) (2021-05-05)
+## 6.4.2 2019-12-11
 
-### Added
+- Fixed bug where array item was used with a potentially empty array
 
-- allow for `import "dotenv/config"`
+## 6.4.1 2019-12-07
 
-## [8.4.0](https://github.com/motdotla/dotenv/compare/v8.3.0...v8.4.0) (2021-05-05)
+- Fix processing server output with unterminated responses
 
-### Changed
+## 6.4.0 2019-12-04
 
-- point to exact types file to work with VS Code
+- Do not use auth if server does not advertise AUTH support [f419b09d]
+- add dns.CONNREFUSED (Hiroyuki Okada) [5c4c8ca8]
 
-## [8.3.0](https://github.com/motdotla/dotenv/compare/v8.2.0...v8.3.0) (2021-05-05)
+## 6.3.1 2019-10-09
 
-### Changed
+- Ignore "end" events because it might be "error" after it (dex4er) [72bade9]
+- Set username and password on the connection proxy object correctly (UsamaAshraf) [250b1a8]
+- Support more DNS errors (madarche) [2391aa4]
 
-- _Breaking:_ drop support for Node v8 (mistake to be released as minor bump. later bumped to 9.0.0. see above.)
+## 6.3.0 2019-07-14
 
-## [8.2.0](https://github.com/motdotla/dotenv/compare/v8.1.0...v8.2.0) (2019-10-16)
+- Added new option to pass a set of httpHeaders to be sent when fetching attachments. See [PR #1034](https://github.com/nodemailer/nodemailer/pull/1034)
 
-### Added
+## 6.2.1 2019-05-24
 
-- TypeScript types
+- No changes. It is the same as 6.2.0 that was accidentally published as 6.2.1 to npm
 
-## [8.1.0](https://github.com/motdotla/dotenv/compare/v8.0.0...v8.1.0) (2019-08-18)
+## 6.2.0 2019-05-24
 
-### Changed
+- Added new option for addressparser: `flatten`. If true then ignores group names and returns a single list of all addresses
 
-- _Breaking:_ drop support for Node v6 ([#392](https://github.com/motdotla/dotenv/issues/392))
+## 6.1.1 2019-04-20
 
-# [8.0.0](https://github.com/motdotla/dotenv/compare/v7.0.0...v8.0.0) (2019-05-02)
+- Fixed regression bug with missing smtp `authMethod` property
 
-### Changed
+## 6.1.0 2019-04-06
 
-- _Breaking:_ drop support for Node v6 ([#302](https://github.com/motdotla/dotenv/issues/392))
+- Added new message property `amp` for providing AMP4EMAIL content
 
-## [7.0.0] - 2019-03-12
+## 6.0.0 2019-03-25
 
-### Fixed
+- SMTPConnection: use removeListener instead of removeAllListeners (xr0master) [ddc4af15]
+  Using removeListener should fix memory leak with Node.js streams
 
-- Fix removing unbalanced quotes ([#376](https://github.com/motdotla/dotenv/pull/376))
+## 5.1.1 2019-01-09
 
-### Removed
+- Added missing option argument for custom auth
 
-- Removed `load` alias for `config` for consistency throughout code and documentation.
+## 5.1.0 2019-01-09
 
-## [6.2.0] - 2018-12-03
+- Official support for custom authentication methods and examples (examples/custom-auth-async.js and examples/custom-auth-cb.js)
 
-### Added
+## 5.0.1 2019-01-09
 
-- Support preload configuration via environment variables ([#351](https://github.com/motdotla/dotenv/issues/351))
+- Fixed regression error to support Node versions lower than 6.11
+- Added expiremental custom authentication support
 
-## [6.1.0] - 2018-10-08
+## 5.0.0 2018-12-28
 
-### Added
+- Start using dns.resolve() instead of dns.lookup() for resolving SMTP hostnames. Might be breaking change on some environments so upgrade with care
+- Show more logs for renewing OAuth2 tokens, previously it was not possible to see what actually failed
 
-- `debug` option for `config` and `parse` methods will turn on logging
+## 4.7.0 2018-11-19
 
-## [6.0.0] - 2018-06-02
+- Cleaned up List-\* header generation
+- Fixed 'full' return option for DSN (klaronix) [23b93a3b]
+- Support promises `for mailcomposer.build()`
 
-### Changed
+## 4.6.8 2018-08-15
 
-- _Breaking:_ drop support for Node v4 ([#304](https://github.com/motdotla/dotenv/pull/304))
+- Use first IP address from DNS resolution when using a proxy (Limbozz) [d4ca847c]
+- Return raw email from SES transport (gabegorelick) [3aa08967]
 
-## [5.0.0] - 2018-01-29
+## 4.6.7 2018-06-15
 
-### Added
+- Added option `skipEncoding` to JSONTransport
 
-- Testing against Node v8 and v9
-- Documentation on trim behavior of values
-- Documentation on how to use with `import`
+## 4.6.6 2018-06-10
 
-### Changed
+- Fixes mime encoded-word compatibility issue with invalid clients like Zimbra
 
-- _Breaking_: default `path` is now `path.resolve(process.cwd(), '.env')`
-- _Breaking_: does not write over keys already in `process.env` if the key has a falsy value
-- using `const` and `let` instead of `var`
+## 4.6.5 2018-05-23
 
-### Removed
+- Fixed broken DKIM stream in Node.js v10
+- Updated error messages for SMTP responses to not include a newline
 
-- Testing against Node v7
+## 4.6.4 2018-03-31
 
-## [4.0.0] - 2016-12-23
+- Readded logo author link to README that was accidentally removed a while ago
 
-### Changed
+## 4.6.3 2018-03-13
 
-- Return Object with parsed content or error instead of false ([#165](https://github.com/motdotla/dotenv/pull/165)).
+- Removed unneeded dependency
 
-### Removed
+## 4.6.2 2018-03-06
 
-- `verbose` option removed in favor of returning result.
+- When redirecting URL calls then do not include original POST content
 
-## [3.0.0] - 2016-12-20
+## 4.6.1 2018-03-06
 
-### Added
+- Fixed Smtp connection freezing, when trying to send after close / quit (twawszczak) [73d3911c]
 
-- `verbose` option will log any error messages. Off by default.
-- parses email addresses correctly
-- allow importing config method directly in ES6
+## 4.6.0 2018-02-22
 
-### Changed
+- Support socks module v2 in addition to v1 [e228bcb2]
+- Fixed invalid promise return value when using createTestAccount [5524e627]
+- Allow using local addresses [8f6fa35f]
 
-- Suppress error messages by default ([#154](https://github.com/motdotla/dotenv/pull/154))
-- Ignoring more files for NPM to make package download smaller
+## 4.5.0 2018-02-21
 
-### Fixed
+- Added new message transport option `normalizeHeaderKey(key)=>normalizedKey` for custom header formatting
 
-- False positive test due to case-sensitive variable ([#124](https://github.com/motdotla/dotenv/pull/124))
+## 4.4.2 2018-01-20
 
-### Removed
+- Added sponsors section to README
+- enclose encodeURIComponent in try..catch to handle invalid urls
 
-- `silent` option removed in favor of `verbose`
+## 4.4.1 2017-12-08
 
-## [2.0.0] - 2016-01-20
+- Better handling of unexpectedly dropping connections
 
-### Added
+## 4.4.0 2017-11-10
 
-- CHANGELOG to ["make it easier for users and contributors to see precisely what notable changes have been made between each release"](http://keepachangelog.com/). Linked to from README
-- LICENSE to be more explicit about what was defined in `package.json`. Linked to from README
-- Testing nodejs v4 on travis-ci
-- added examples of how to use dotenv in different ways
-- return parsed object on success rather than boolean true
+- Changed default behavior for attachment option contentTransferEncoding. If it is unset then base64 encoding is used for the attachment. If it is set to false then previous default applies (base64 for most, 7bit for text)
 
-### Changed
+## 4.3.1 2017-10-25
 
-- README has shorter description not referencing ruby gem since we don't have or want feature parity
+- Fixed a confict with Electron.js where timers do not have unref method
 
-### Removed
+## 4.3.0 2017-10-23
 
-- Variable expansion and escaping so environment variables are encouraged to be fully orthogonal
+- Added new mail object method `mail.normalize(cb)` that should make creating HTTP API based transports much easier
 
-## [1.2.0] - 2015-06-20
+## 4.2.0 2017-10-13
 
-### Added
+- Expose streamed messages size and timers in info response
 
-- Preload hook to require dotenv without including it in your code
+## v4.1.3 2017-10-06
 
-### Changed
+- Allow generating preview links without calling createTestAccount first
 
-- clarified license to be "BSD-2-Clause" in `package.json`
+## v4.1.2 2017-10-03
 
-### Fixed
+- No actual changes. Needed to push updated README to npmjs
 
-- retain spaces in string vars
+## v4.1.1 2017-09-25
 
-## [1.1.0] - 2015-03-31
+- Fixed JSONTransport attachment handling
 
-### Added
+## v4.1.0 2017-08-28
 
-- Silent option to silence `console.log` when `.env` missing
+- Added new methods `createTestAccount` and `getTestMessageUrl` to use autogenerated email accounts from https://Ethereal.email
 
-## [1.0.0] - 2015-03-13
+## v4.0.1 2017-04-13
 
-### Removed
+- Fixed issue with LMTP and STARTTLS
 
-- support for multiple `.env` files. should always use one `.env` file for the current environment
+## v4.0.0 2017-04-06
 
-[7.0.0]: https://github.com/motdotla/dotenv/compare/v6.2.0...v7.0.0
-[6.2.0]: https://github.com/motdotla/dotenv/compare/v6.1.0...v6.2.0
-[6.1.0]: https://github.com/motdotla/dotenv/compare/v6.0.0...v6.1.0
-[6.0.0]: https://github.com/motdotla/dotenv/compare/v5.0.0...v6.0.0
-[5.0.0]: https://github.com/motdotla/dotenv/compare/v4.0.0...v5.0.0
-[4.0.0]: https://github.com/motdotla/dotenv/compare/v3.0.0...v4.0.0
-[3.0.0]: https://github.com/motdotla/dotenv/compare/v2.0.0...v3.0.0
-[2.0.0]: https://github.com/motdotla/dotenv/compare/v1.2.0...v2.0.0
-[1.2.0]: https://github.com/motdotla/dotenv/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/motdotla/dotenv/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/motdotla/dotenv/compare/v0.4.0...v1.0.0
+- License changed from EUPLv1.1 to MIT
+
+## v3.1.8 2017-03-21
+
+- Fixed invalid List-\* header generation
+
+## v3.1.7 2017-03-14
+
+- Emit an error if STARTTLS ends with connection being closed
+
+## v3.1.6 2017-03-14
+
+- Expose last server response for smtpConnection
+
+## v3.1.5 2017-03-08
+
+- Fixed SES transport, added missing `response` value
+
+## v3.1.4 2017-02-26
+
+- Fixed DKIM calculation for empty body
+- Ensure linebreak after message content. This fixes DKIM signatures for non-multipart messages where input did not end with a newline
+
+## v3.1.3 2017-02-17
+
+- Fixed missing `transport.verify()` methods for SES transport
+
+## v3.1.2 2017-02-17
+
+- Added missing error handlers for Sendmail, SES and Stream transports. If a messages contained an invalid URL as attachment then these transports threw an uncatched error
+
+## v3.1.1 2017-02-13
+
+- Fixed missing `transport.on('idle')` and `transport.isIdle()` methods for SES transports
+
+## v3.1.0 2017-02-13
+
+- Added built-in transport for AWS SES. [Docs](http://localhost:1313/transports/ses/)
+- Updated stream transport to allow building JSON strings. [Docs](http://localhost:1313/transports/stream/#json-transport)
+- Added new method _mail.resolveAll_ that fetches all attachments and such to be able to more easily build API-based transports
+
+## v3.0.2 2017-02-04
+
+- Fixed a bug with OAuth2 login where error callback was fired twice if getToken was not available.
+
+## v3.0.1 2017-02-03
+
+- Fixed a bug where Nodemailer threw an exception if `disableFileAccess` option was used
+- Added FLOSS [exception declaration](FLOSS_EXCEPTIONS.md)
+
+## v3.0.0 2017-01-31
+
+- Initial version of Nodemailer 3
+
+This update brings a lot of breaking changes:
+
+- License changed from MIT to **EUPL-1.1**. This was possible as the new version of Nodemailer is a major rewrite. The features I don't have ownership for, were removed or reimplemented. If there's still some snippets in the code that have vague ownership then notify <mailto:andris@kreata.ee> about the conflicting code and I'll fix it.
+- Requires **Node.js v6+**
+- All **templating is gone**. It was too confusing to use and to be really universal a huge list of different renderers would be required. Nodemailer is about email, not about parsing different template syntaxes
+- **No NTLM authentication**. It was too difficult to re-implement. If you still need it then it would be possible to introduce a pluggable SASL interface where you could load the NTLM module in your own code and pass it to Nodemailer. Currently this is not possible.
+- **OAuth2 authentication** is built in and has a different [configuration](https://nodemailer.com/smtp/oauth2/). You can use both user (3LO) and service (2LO) accounts to generate access tokens from Nodemailer. Additionally there's a new feature to authenticate differently for every message – useful if your application sends on behalf of different users instead of a single sender.
+- **Improved Calendaring**. Provide an ical file to Nodemailer to send out [calendar events](https://nodemailer.com/message/calendar-events/).
+
+And also some non-breaking changes:
+
+- All **dependencies were dropped**. There is exactly 0 dependencies needed to use Nodemailer. This brings the installation time of Nodemailer from NPM down to less than 2 seconds
+- **Delivery status notifications** added to Nodemailer
+- Improved and built-in **DKIM** signing of messages. Previously you needed an external module for this and it did quite a lousy job with larger messages
+- **Stream transport** to return a RFC822 formatted message as a stream. Useful if you want to use Nodemailer as a preprocessor and not for actual delivery.
+- **Sendmail** transport built-in, no need for external transport plugin
+
+See [Nodemailer.com](https://nodemailer.com/) for full documentation
+
+## 2.7.0 2016-12-08
+
+- Bumped mailcomposer that generates encoded-words differently which might break some tests
+
+## 2.6.0 2016-09-05
+
+- Added new options disableFileAccess and disableUrlAccess
+- Fixed envelope handling where cc/bcc fields were ignored in the envelope object
+
+## 2.4.2 2016-05-25
+
+- Removed shrinkwrap file. Seemed to cause more trouble than help
+
+## 2.4.1 2016-05-12
+
+- Fixed outdated shrinkwrap file
+
+## 2.4.0 2016-05-11
+
+- Bumped mailcomposer module to allow using `false` as attachment filename (suppresses filename usage)
+- Added NTLM authentication support
+
+## 2.3.2 2016-04-11
+
+- Bumped smtp transport modules to get newest smtp-connection that fixes SMTPUTF8 support for internationalized email addresses
+
+## 2.3.1 2016-04-08
+
+- Bumped mailcomposer to have better support for message/822 attachments
+
+## 2.3.0 2016-03-03
+
+- Fixed a bug with attachment filename that contains mixed unicode and dashes
+- Added built-in support for proxies by providing a new SMTP option `proxy` that takes a proxy configuration url as its value
+- Added option `transport` to dynamically load transport plugins
+- Do not require globally installed grunt-cli
+
+## 2.2.1 2016-02-20
+
+- Fixed a bug in SMTP requireTLS option that was broken
+
+## 2.2.0 2016-02-18
+
+- Removed the need to use `clone` dependency
+- Added new method `verify` to check SMTP configuration
+- Direct transport uses STARTTLS by default, fallbacks to plaintext if STARTTLS fails
+- Added new message option `list` for setting List-\* headers
+- Add simple proxy support with `getSocket` method
+- Added new message option `textEncoding`. If `textEncoding` is not set then detect best encoding automatically
+- Added new message option `icalEvent` to embed iCalendar events. Example [here](examples/ical-event.js)
+- Added new attachment option `raw` to use prepared MIME contents instead of generating a new one. This might be useful when you want to handcraft some parts of the message yourself, for example if you want to inject a PGP encrypted message as the contents of a MIME node
+- Added new message option `raw` to use an existing MIME message instead of generating a new one
+
+## 2.1.0 2016-02-01
+
+Republishing 2.1.0-rc.1 as stable. To recap, here's the notable changes between v2.0 and v2.1:
+
+- Implemented templating support. You can either use a simple built-in renderer or some external advanced renderer, eg. [node-email-templates](https://github.com/niftylettuce/node-email-templates). Templating [docs](http://nodemailer.com/2-0-0-beta/templating/).
+- Updated smtp-pool to emit 'idle' events in order to handle message queue more effectively
+- Updated custom header handling, works everywhere the same now, no differences between adding custom headers to the message or to an attachment
+
+## 2.1.0-rc.1 2016-01-25
+
+Sneaked in some new features even though it is already rc
+
+- If a SMTP pool is closed while there are still messages in a queue, the message callbacks are invoked with an error
+- In case of SMTP pool the transporter emits 'idle' when there is a free connection slot available
+- Added method `isIdle()` that checks if a pool has still some free connection slots available
+
+## 2.1.0-rc.0 2016-01-20
+
+- Bumped dependency versions
+
+## 2.1.0-beta.3 2016-01-20
+
+- Added support for node-email-templates templating in addition to the built-in renderer
+
+## 2.1.0-beta.2 2016-01-20
+
+- Implemented simple templating feature
+
+## 2.1.0-beta.1 2016-01-20
+
+- Allow using prepared header values that are not folded or encoded by Nodemailer
+
+## 2.1.0-beta.0 2016-01-20
+
+- Use the same header custom structure for message root, attachments and alternatives
+- Ensure that Message-Id exists when accessing message
+- Allow using array values for custom headers (inserts every value in its own row)
+
+## 2.0.0 2016-01-11
+
+- Released rc.2 as stable
+
+## 2.0.0-rc.2 2016-01-04
+
+- Locked dependencies
+
+## 2.0.0-beta.2 2016-01-04
+
+- Updated documentation to reflect changes with SMTP handling
+- Use beta versions for smtp/pool/direct transports
+- Updated logging
+
+## 2.0.0-beta.1 2016-01-03
+
+- Use bunyan compatible logger instead of the emit('log') style
+- Outsourced some reusable methods to nodemailer-shared
+- Support setting direct/smtp/pool with the default configuration
+
+## 2.0.0-beta.0 2015-12-31
+
+- Stream errors are not silently swallowed
+- Do not use format=flowed
+- Use nodemailer-fetch to fetch URL streams
+- jshint replaced by eslint
+
+## v1.11.0 2015-12-28
+
+Allow connection url based SMTP configurations
+
+## v1.10.0 2015-11-13
+
+Added `defaults` argument for `createTransport` to predefine commonn values (eg. `from` address)
+
+## v1.9.0 2015-11-09
+
+Returns a Promise for `sendMail` if callback is not defined
+
+## v1.8.0 2015-10-08
+
+Added priority option (high, normal, low) for setting Importance header
+
+## v1.7.0 2015-10-06
+
+Replaced hyperquest with needle. Fixes issues with compressed data and redirects
+
+## v1.6.0 2015-10-05
+
+Maintenance release. Bumped dependencies to get support for unicode filenames for QQ webmail and to support emoji in filenames
+
+## v1.5.0 2015-09-24
+
+Use mailcomposer instead of built in solution to generate message sources. Bumped libmime gives better quoted-printable handling.
+
+## v1.4.0 2015-06-27
+
+Added new message option `watchHtml` to specify Apple Watch specific HTML part of the message. See [this post](https://litmus.com/blog/how-to-send-hidden-version-email-apple-watch) for details
+
+## v1.3.4 2015-04-25
+
+Maintenance release, bumped buildmail version to get fixed format=flowed handling
+
+## v1.3.3 2015-04-25
+
+Maintenance release, bumped dependencies
+
+## v1.3.2 2015-03-09
+
+Maintenance release, upgraded dependencies. Replaced simplesmtp based tests with smtp-server based ones.
+
+## v1.3.0 2014-09-12
+
+Maintenance release, upgrades buildmail and libmime. Allows using functions as transform plugins and fixes issue with unicode filenames in Gmail.
+
+## v1.2.2 2014-09-05
+
+Proper handling of data uris as attachments. Attachment `path` property can also be defined as a data uri, not just regular url or file path.
+
+## v1.2.1 2014-08-21
+
+Bumped libmime and mailbuild versions to properly handle filenames with spaces (short ascii only filenames with spaces were left unquoted).
+
+## v1.2.0 2014-08-18
+
+Allow using encoded strings as attachments. Added new property `encoding` which defines the encoding used for a `content` string. If encoding is set, the content value is converted to a Buffer value using the defined encoding before usage. Useful for including binary attachemnts in JSON formatted email objects.
+
+## v1.1.2 2014-08-18
+
+Return deprecatin error for v0.x style configuration
+
+## v1.1.1 2014-07-30
+
+Bumped nodemailer-direct-transport dependency. Updated version includes a bugfix for Stream nodes handling. Important only if use direct-transport with Streams (not file paths or urls) as attachment content.
+
+## v1.1.0 2014-07-29
+
+Added new method `resolveContent()` to get the html/text/attachment content as a String or Buffer.
+
+## v1.0.4 2014-07-23
+
+Bugfix release. HTML node was instered twice if the message consisted of a HTML content (but no text content) + at least one attachment with CID + at least one attachment without CID. In this case the HTML node was inserted both to the root level multipart/mixed section and to the multipart/related sub section
+
+## v1.0.3 2014-07-16
+
+Fixed a bug where Nodemailer crashed if the message content type was multipart/related
+
+## v1.0.2 2014-07-16
+
+Upgraded nodemailer-smtp-transport to 0.1.11\. The docs state that for SSL you should use 'secure' option but the underlying smtp-connection module used 'secureConnection' for this purpose. Fixed smpt-connection to match the docs.
+
+## v1.0.1 2014-07-15
+
+Implemented missing #close method that is passed to the underlying transport object. Required by the smtp pool.
+
+## v1.0.0 2014-07-15
+
+Total rewrite. See migration guide here: <http://www.andrisreinman.com/nodemailer-v1-0/#migrationguide>
+
+## v0.7.1 2014-07-09
+
+- Upgraded aws-sdk to 2.0.5
+
+## v0.7.0 2014-06-17
+
+- Bumped version to v0.7.0
+- Fix AWS-SES usage [5b6bc144]
+- Replace current SES with new SES using AWS-SDK (Elanorr) [c79d797a]
+- Updated README.md about Node Email Templates (niftylettuce) [e52bef81]
+
+## v0.6.5 2014-05-15
+
+- Bumped version to v0.6.5
+- Use tildes instead of carets for dependency listing [5296ce41]
+- Allow clients to set a custom identityString (venables) [5373287d]
+- bugfix (adding "-i" to sendmail command line for each new mail) by copying this.args (vrodic) [05a8a9a3]
+- update copyright (gdi2290) [3a6cba3a]
+
+## v0.6.4 2014-05-13
+
+- Bumped version to v0.6.4
+- added npmignore, bumped dependencies [21bddcd9]
+- Add AOL to well-known services (msouce) [da7dd3b7]
+
+## v0.6.3 2014-04-16
+
+- Bumped version to v0.6.3
+- Upgraded simplesmtp dependency [dd367f59]
+
+## v0.6.2 2014-04-09
+
+- Bumped version to v0.6.2
+- Added error option to Stub transport [c423acad]
+- Use SVG npm badge (t3chnoboy) [677117b7]
+- add SendCloud to well known services (haio) [43c358e0]
+- High-res build-passing and NPM module badges (sahat) [9fdc37cd]
+
+## v0.6.1 2014-01-26
+
+- Bumped version to v0.6.1
+- Do not throw on multiple errors from sendmail command [c6e2cd12]
+- Do not require callback for pickup, fixes #238 [93eb3214]
+- Added AWSSecurityToken information to README, fixes #235 [58e921d1]
+- Added Nodemailer logo [06b7d1a8]
+
+## v0.6.0 2013-12-30
+
+- Bumped version to v0.6.0
+- Allow defining custom transport methods [ec5b48ce]
+- Return messageId with responseObject for all built in transport methods [74445cec]
+- Bumped dependency versions for mailcomposer and readable-stream [9a034c34]
+- Changed pickup argument name to 'directory' [01c3ea53]
+- Added support for IIS pickup directory with PICKUP transport (philipproplesch) [36940b59..360a2878]
+- Applied common styles [9e93a409]
+- Updated readme [c78075e7]
+
+## v0.5.15 2013-12-13
+
+- bumped version to v0.5.15
+- Updated README, added global options info for setting uo transports [554bb0e5]
+- Resolve public hostname, if resolveHostname property for a transport object is set to `true` [9023a6e1..4c66b819]
+
+## v0.5.14 2013-12-05
+
+- bumped version to v0.5.14
+- Expose status for direct messages [f0312df6]
+- Allow to skip the X-Mailer header if xMailer value is set to 'false' [f2c20a68]
+
+## v0.5.13 2013-12-03
+
+- bumped version to v0.5.13
+- Use the name property from the transport object to use for the domain part of message-id values (1598eee9)
+
+## v0.5.12 2013-12-02
+
+- bumped version to v0.5.12
+- Expose transport method and transport module version if available [a495106e]
+- Added 'he' module instead of using custom html entity decoding [c197d102]
+- Added xMailer property for transport configuration object to override X-Mailer value [e8733a61]
+- Updated README, added description for 'mail' method [e1f5f3a6]
+
+## v0.5.11 2013-11-28
+
+- bumped version to v0.5.11
+- Updated mailcomposer version. Replaces ent with he [6a45b790e]
+
+## v0.5.10 2013-11-26
+
+- bumped version to v0.5.10
+- added shorthand function mail() for direct transport type [88129bd7]
+- minor tweaks and typo fixes [f797409e..ceac0ca4]
+
+## v0.5.9 2013-11-25
+
+- bumped version to v0.5.9
+- Update for 'direct' handling [77b84e2f]
+- do not require callback to be provided for 'direct' type [ec51c79f]
+
+## v0.5.8 2013-11-22
+
+- bumped version to v0.5.8
+- Added support for 'direct' transport [826f226d..0dbbcbbc]
+
+## v0.5.7 2013-11-18
+
+- bumped version to v0.5.7
+- Replace \r\n by \n in Sendmail transport (rolftimmermans) [fed2089e..616ec90c] A lot of sendmail implementations choke on \r\n newlines and require \n This commit addresses this by transforming all \r\n sequences passed to the sendmail command with \n
+
+## v0.5.6 2013-11-15
+
+- bumped version to v0.5.6
+- Upgraded mailcomposer dependency to 0.2.4 [e5ff9c40]
+- Removed noCR option [e810d1b8]
+- Update wellknown.js, added FastMail (k-j-kleist) [cf930f6d]
+
+## v0.5.5 2013-10-30
+
+- bumped version to v0.5.5
+- Updated mailcomposer dependnecy version to 0.2.3
+- Remove legacy code - node v0.4 is not supported anymore anyway
+- Use hostname (autodetected or from the options.name property) for Message-Id instead of "Nodemailer" (helps a bit when messages are identified as spam)
+- Added maxMessages info to README
+
+## v0.5.4 2013-10-29
+
+- bumped version to v0.5.4
+- added "use strict" statements
+- Added DSN info to README
+- add support for QQ enterprise email (coderhaoxin)
+- Add a Bitdeli Badge to README
+- DSN options Passthrought into simplesmtp. (irvinzz)
+
+## v0.5.3 2013-10-03
+
+- bumped version v0.5.3
+- Using a stub transport to prevent sendmail from being called during a test. (jsdevel)
+- closes #78: sendmail transport does not work correctly on Unix machines. (jsdevel)
+- Updated PaaS Support list to include Modulus. (fiveisprime)
+- Translate self closing break tags to newline (kosmasgiannis)
+- fix typos (aeosynth)
+
+## v0.5.2 2013-07-25
+
+- bumped version v0.5.2
+- Merge pull request #177 from MrSwitch/master Fixing Amazon SES, fatal error caused by bad connection

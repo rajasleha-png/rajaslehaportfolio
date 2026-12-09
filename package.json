@@ -1,3 +1,16 @@
 {
-  "type": "module"
+  "name": "raja-sleha-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.5",
+    "nodemailer": "^8.0.5"
+  }
 }

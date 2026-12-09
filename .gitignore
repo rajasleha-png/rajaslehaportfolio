@@ -1,11 +1,14 @@
 # Dependencies
 node_modules/
+**/node_modules/
 
 # Build output
 dist/
+**/dist/
 
-# Environment variables
+# Environment variables (never commit real secrets)
 .env
+**/.env
 .env.local
 .env.*.local
 
